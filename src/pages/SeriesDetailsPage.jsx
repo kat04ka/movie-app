@@ -20,42 +20,35 @@ function SeriesDetailsPage() {
   const networks = credits?.crew?.find(
     (person) => person.job === 'Creator',
   );
-  const cast = credits?.cast
-    ?.slice(0, 9)
-    .map((actor) => ({
-      ...actor,
-      character:
-        actor.roles?.[0]?.character ?? '',
-      episode_count: actor.roles?.reduce(
-        (sum, role) => sum + role.episode_count,
-        0,
-      ),
-    }));
+  const cast = credits?.cast?.slice(0, 9).map((actor) => ({
+    ...actor,
+    character: actor.roles?.[0]?.character ?? '',
+    episode_count: actor.roles?.reduce(
+      (sum, role) => sum + role.episode_count,
+      0,
+    ),
+  }));
 
   useEffect(() => {
     const loadSeries = async () => {
       try {
-        const [
-          seriesData,
-          ratingsData,
-          creditsData,
-        ] = await Promise.all([
-          getSeries(id),
-          getSeriesContentRatings(id),
-          getAggregateCredits(id),
-        ]);
+        const [seriesData, ratingsData, creditsData] =
+          await Promise.all([
+            getSeries(id),
+            getSeriesContentRatings(id),
+            getAggregateCredits(id),
+          ]);
 
         setSeries(seriesData);
         setCredits(creditsData);
 
         const usRating = ratingsData.results.find(
-          (contry) => contry.iso_3166_1 === 'US',
+          (country) => country.iso_3166_1 === 'US',
         );
 
         setRating(usRating?.rating || 'NR');
-
-        setCredits(creditsData);
       } catch (err) {
+        console.error(err);
         setError('Не удалось загрузить сериал');
       } finally {
         setLoading(false);
@@ -66,8 +59,7 @@ function SeriesDetailsPage() {
   }, [id]);
 
   if (loading) return <Loader />;
-  if (error)
-    return <ErrorMessage message={error} />;
+  if (error) return <ErrorMessage message={error} />;
 
   return (
     <SeriesDetails

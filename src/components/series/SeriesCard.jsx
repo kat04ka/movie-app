@@ -36,7 +36,7 @@ function SeriesCard({ tv }) {
     >
       <div
         className="flex flex-col h-full rounded-lg w-full 
-      overflow-hidden border border-gray-200 shadow-lg"
+        overflow-hidden border border-gray-200 shadow-lg"
       >
         <img
           className={`w-full aspect-[2/3] ${

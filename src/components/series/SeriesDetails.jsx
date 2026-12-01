@@ -1,7 +1,6 @@
 import {
   getBackdropUrl,
   getPosterImage,
-  getPosterUrl,
 } from '../../utils/imageUrl';
 import CastList from '../movie/CastList';
 import FavoriteButton from '../ui/FavoriteButton';

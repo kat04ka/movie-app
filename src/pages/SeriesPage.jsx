@@ -1,14 +1,9 @@
-import {
-  useLayoutEffect,
-} from 'react';
+import { useLayoutEffect } from 'react';
 import ReactPaginateModule from 'react-paginate';
 
 import SeriesList from '../components/series/SeriesList';
 import Loader from '../components/ui/Loader';
-import {
-  getPopularSeries,
-  searchSeries,
-} from '../api/seriesApi';
+import { getPopularSeries, searchSeries } from '../api/seriesApi';
 import ErrorMessage from '../components/ui/ErrorMessage';
 import useSearchPagination from '../hooks/useSearchPagination';
 
@@ -26,9 +21,7 @@ function SeriesPage() {
   });
 
   useLayoutEffect(() => {
-    const scrollY = sessionStorage.getItem(
-      'seriesScroll',
-    );
+    const scrollY = sessionStorage.getItem('seriesScroll');
 
     if (scrollY) {
       window.scrollTo(0, Number(scrollY));
@@ -37,9 +30,7 @@ function SeriesPage() {
   }, [series]);
 
   if (loading) return <Loader />;
-  if (error) {
-    return <ErrorMessage message={error} />;
-  }
+  if (error) return <ErrorMessage message={error} />;
 
   return (
     <div>

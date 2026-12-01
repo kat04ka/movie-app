@@ -22,8 +22,8 @@ function FavoriteButton({ item }) {
         toggleFavorite(item)
       }}
       className="absolute cursor-pointer top-2 z-10 
-      right-2 p-2 rounded-full bg-black/40
-      hover:bg-black/60 transition"
+        right-2 p-2 rounded-full bg-black/40
+       hover:bg-black/60 transition"
     >
       <Heart
         size={20}

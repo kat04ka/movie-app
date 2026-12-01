@@ -4,13 +4,8 @@ import malePlaceholder from '../../assets/images/male-placeholder.svg';
 import femalePlaceholder from '../../assets/images/female-placeholder.svg';
 
 function CastCard({ actor }) {
-  const {
-    name,
-    character,
-    profile_path,
-    episode_count,
-    gender,
-  } = actor;
+  const { name, character, profile_path, episode_count, gender } =
+    actor;
 
   const profileImage = profile_path
     ? getProfileUrl(profile_path)
@@ -20,8 +15,8 @@ function CastCard({ actor }) {
 
   return (
     <div
-      className="w-[140px] shrink-0 rounded-lg overflow-hidden
-    bg-white text-black shadow border border-gray-200"
+      className="w-[145px] shrink-0 rounded-lg overflow-hidden
+      bg-white text-black shadow border border-gray-200"
     >
       <img
         className={`w-full h-[175px] ${

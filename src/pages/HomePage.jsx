@@ -1,8 +1,5 @@
 import { useEffect } from 'react';
-import {
-  searchMovies,
-  getPopularMovies,
-} from '../api/movieApi';
+import { searchMovies, getPopularMovies } from '../api/movieApi';
 import MovieList from '../components/movie/MovieList';
 import useSearchPagination from '../hooks/useSearchPagination';
 import ReactPaginateModule from 'react-paginate';
@@ -25,8 +22,7 @@ function HomePage() {
   useEffect(() => {
     if (!movies.length) return;
 
-    const scrollY =
-      sessionStorage.getItem('movieScroll');
+    const scrollY = sessionStorage.getItem('movieScroll');
 
     if (scrollY) {
       window.scrollTo(0, Number(scrollY));
@@ -35,8 +31,7 @@ function HomePage() {
   }, [movies]);
 
   if (loading) return <Loader />;
-  if (error)
-    return <ErrorMessage message={error} />;
+  if (error) return <ErrorMessage message={error} />;
 
   return (
     <div className="w-full min-h-screen overflow-x-hidden bg-white">
