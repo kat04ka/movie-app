@@ -1,12 +1,9 @@
 import FavoriteCard from './FavoriteCard';
 
 function FavoriteList({ favorites }) {
-
   if (!favorites.length) {
     return (
-      <p className="text-center mt-10">
-        В избранном пока ничего нет
-      </p>
+      <p className="text-center mt-10">В избранном пока ничего нет</p>
     );
   }
 
